@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Perfect Practice (Advanced)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            /* Szivárvány háttér (CSS gradient) */
+            background: linear-gradient(135deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+            color: #333;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #004085;
+            margin-bottom: 25px;
+        }
+
+        .score-box {
+            text-align: right;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            background-color: #e6ffe6;
+        }
+
+        .task-buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .task-button {
+            padding: 10px 15px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.1s;
+            margin: 5px;
+        }
+
+        #fillInButton { background-color: #007bff; color: white; }
+        #fillInButton:hover { background-color: #0056b3; }
+
+        #translationButton { background-color: #28a745; color: white; }
+        #translationButton:hover { background-color: #1e7e34; }
+
+        #wordOrderButton { background-color: #ffc107; color: #333; }
+        #wordOrderButton:hover { background-color: #e0a800; }
+
+        #verbFormsButton { background-color: #dc3545; color: white; }
+        #verbFormsButton:hover { background-color: #bd2130; }
+
+        .task-section {
+            display: none;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+        }
+
+        .task-section.active {
+            display: block;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .feedback.excellent {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.try-again {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Feladat specifikus stílusok */
+        .task-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: 1px dotted #ccc;
+        }
+        
+        .task-item label, .task-item span {
+            font-size: 1.1em;
+            margin-right: 10px;
+        }
+        
+        .task-item input[type="text"], .task-item select {
+            padding: 8px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            margin-right: 10px;
+            width: 150px;
+            text-align: center;
+        }
+        
+        .correct-answer {
+            color: #007bff;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .check-button {
+            display: block;
+            width: 50%;
+            margin: 20px auto 0;
+            padding: 12px;
+            background-color: #6f42c1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .check-button:hover {
+            background-color: #5a37a1;
+        }
+
+        input:disabled {
+            background-color: #eee;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Present Perfect Tense Practice</h1>
+
+    <div class="score-box">
+        Score: <span id="score">0</span>
+    </div>
+
+    <div class="task-buttons">
+        <button id="fillInButton" class="task-button" onclick="showTask('fillIn')">Fill in the Blanks</button>
+        <button id="translationButton" class="task-button" onclick="showTask('translation')">Translate Sentences</button>
+        <button id="wordOrderButton" class="task-button" onclick="showTask('wordOrder')">Word Order</button>
+        <button id="verbFormsButton" class="task-button" onclick="showTask('verbForms')">Past Participle</button>
+    </div>
+    
+    <div id="fillIn" class="task-section active">
+        <h2>Fill in the Blanks (Have/Has + Past Participle)</h2>
+        <p>Complete the sentences by writing the correct form of the Present Perfect Tense in the box (e.g., **have seen** or **has gone**).</p>
+        <form id="fillInForm"></form>
+        <button type="button" class="check-button" onclick="checkFillIn()">Check Answers</button>
+        <div id="fillInFeedback" class="feedback" style="display: none;"></div>
+    </div>
+
+    <div id="translation" class="task-section">
+        <h2>Translate Sentences (Present Perfect)</h2>
+        <p>Translate the following Hungarian sentences into English using the Present Perfect Tense.</p>
+        <form id="translationForm"></form>
+        <button type="button" class="check-button" onclick="checkTranslation()">Check Answers</button>
+        <div id="translationFeedback" class="feedback" style="display: none;"></div>
+    </div>
+
+    <div id="wordOrder" class="task-section">
+        <h2>Word Order</h2>
+        <p>Put the words in the correct order to form a Present Perfect sentence.</p>
+        <form id="wordOrderForm"></form>
+        <button type="button" class="check-button" onclick="checkWordOrder()">Check Answers</button>
+        <div id="wordOrderFeedback" class="feedback" style="display: none;"></div>
+    </div>
+
+    <div id="verbForms" class="task-section">
+        <h2>Past Participle (V3) Practice</h2>
+        <p>Provide the Past Participle (V3) form for the following verbs. Use both text input and selection.</p>
+        <form id="verbFormsForm"></form>
+        <button type="button" class="check-button" onclick="checkVerbForms()">Check Answers</button>
+        <div id="verbFormsFeedback" class="feedback" style="display: none;"></div>
+    </div>
+
+</div>
+
+<script>
+    let score = 0;
+    const scoreElement = document.getElementById('score');
+    const tasks = ['fillIn', 'translation', 'wordOrder', 'verbForms'];
+
+    // --- 1. ADATBÁZIS (30-nál több mondat, az igék a keresési eredményekből származnak) ---
+
+    // [have/has + V3] feladat adatok
+    const fillInData = [
+        { sentence: "They ___ London twice. (visit)", answer: "have visited" },
+        { sentence: "She ___ her homework. (finish)", answer: "has finished" },
+        { sentence: "I ___ all the cake! (eat)", answer: "have eaten" },
+        { sentence: "My brother ___ a new car. (buy)", answer: "has bought" },
+        { sentence: "We ___ the film yet. (not see)", answer: "have not seen" },
+        { sentence: "The children ___ in the garden. (play)", answer: "have played" },
+        { sentence: "He ___ to Italy. (go)", answer: "has gone" },
+        { sentence: "You ___ a lot of things. (learn)", answer: "have learned" },
+        { sentence: "The train ___ already. (leave)", answer: "has left" },
+        { sentence: "I ___ that film before. (not see)", answer: "have not seen" },
+        { sentence: "She ___ a letter to her friend. (write)", answer: "has written" },
+        { sentence: "We ___ this house since 2005. (own)", answer: "have owned" },
+        { sentence: "The dog ___ the bread. (eat)", answer: "has eaten" },
+        { sentence: "They ___ a big decision. (make)", answer: "have made" },
+        { sentence: "I ___ the washing up. (do)", answer: "have done" },
+        { sentence: "He ___ my keys! (take)", answer: "has taken" },
+        // Kiegészítés 30-ig vagy a közelébe a változatossághoz
+        { sentence: "We ___ the window. (break)", answer: "have broken" },
+        { sentence: "She ___ her leg. (hurt)", answer: "has hurt" },
+        { sentence: "I ___ a good book. (read)", answer: "have read" },
+        { sentence: "They ___ the exam. (win)", answer: "have won" },
+        { sentence: "He ___ a new job. (find)", answer: "has found" },
+        { sentence: "You ___ too much coffee. (drink)", answer: "have drunk" },
+        { sentence: "The baby ___ yet. (not wake)", answer: "has not woken" },
+        { sentence: "My parents ___ in the hospital. (be)", answer: "have been" },
+        { sentence: "She ___ a new recipe. (try)", answer: "has tried" },
+        { sentence: "I ___ my homework. (not finish)", answer: "have not finished" },
+        { sentence: "We ___ the game. (start)", answer: "have started" },
+        { sentence: "He ___ the question. (understand)", answer: "has understood" },
+        { sentence: "They ___ my purse. (steal)", answer: "have stolen" },
+        { sentence: "The price ___ significantly. (rise)", answer: "has risen" },
+    ];
+
+    // Fordítás feladat adatok
+    const translationData = [
+        { hungarian: "1. Már megírtam az e-mailt.", english: "I have already written the email." },
+        { hungarian: "2. Péter elment Olaszországba.", english: "Peter has gone to Italy." },
+        { hungarian: "3. Soha nem láttam még tigrist.", english: "I have never seen a tiger." },
+        { hungarian: "4. Most fejeztük be a munkát.", english: "We have just finished the work." },
+        { hungarian: "5. Még nem ettél semmit.", english: "You have not eaten anything yet." },
+        { hungarian: "6. A fiúk elkezdték a meccset.", english: "The boys have begun the match." },
+        { hungarian: "7. Nem vittek magukkal pénzt.", english: "They have not brought any money." },
+        { hungarian: "8. A macska elbújt az ágy alatt.", english: "The cat has hidden under the bed." },
+        { hungarian: "9. Valaki eltörte az ablakot.", english: "Someone has broken the window." },
+        { hungarian: "10. Évek óta ismerem őt.", english: "I have known him for years." }
+    ];
+
+    // Szórend feladat adatok
+    const wordOrderData = [
+        { words: ["just", "arrived", "we", "have"], answer: "We have just arrived." },
+        { words: ["met", "before", "they", "never", "have"], answer: "They have never met before." },
+        { words: ["finished", "work", "she", "hasn't", "yet", "her"], answer: "She hasn't finished her work yet." },
+        { words: ["seen", "ever", "you", "a ghost", "have"], answer: "Have you ever seen a ghost?" },
+        { words: ["broken", "I", "my phone", "have"], answer: "I have broken my phone." },
+        { words: ["lost", "he", "his keys", "has"], answer: "He has lost his keys." },
+        { words: ["cleaned", "room", "we", "just", "our", "have"], answer: "We have just cleaned our room." },
+        { words: ["already", "the letter", "written", "she", "has"], answer: "She has already written the letter." },
+        { words: ["home", "they", "not", "have", "gone"], answer: "They have not gone home." },
+        { words: ["that story", "ever", "heard", "you", "have"], answer: "Have you ever heard that story?" }
+    ];
+
+    // Igealakok feladat adatok
+    const verbFormsData = [
+        { v1: "see", v3: "seen", type: "text" },
+        { v1: "write", v3: "written", type: "text" },
+        { v1: "go", v3: "gone", type: "text" },
+        { v1: "do", v3: "done", type: "text" },
+        { v1: "make", v3: "made", type: "text" },
+        { v1: "know", v3: "known", type: "text" },
+        { v1: "break", v3: "broken", type: "text" },
+        { v1: "steal", v3: "stolen", type: "text" },
+        { v1: "build", v3: "built", type: "text" },
+        { v1: "think", v3: "thought", type: "text" },
+        { v1: "clean", v3: "cleaned", type: "select", options: ["clean", "cleant", "cleaned"] },
+        { v1: "start", v3: "started", type: "select", options: ["start", "started", "starten"] },
+        { v1: "take", v3: "taken", type: "select", options: ["took", "take", "taken"] },
+        { v1: "come", v3: "come", type: "select", options: ["came", "come", "comen"] },
+        { v1: "buy", v3: "bought", type: "select", options: ["buyed", "bought", "buyt"] },
+    ];
+    
+    // --- 2. ÁLTALÁNOS FUNKCIÓK ---
+
+    // Véletlenszerű elemek kiválasztása egy tömbből
+    function getRandomElements(arr, count) {
+        const shuffled = [...arr].sort(() => 0.5 - Math.random());
+        return shuffled.slice(0, count);
+    }
+    
+    // Feladat váltó és dinamikus generálás
+    function showTask(taskName) {
+        tasks.forEach(task => {
+            const element = document.getElementById(task);
+            if (element) {
+                element.classList.remove('active');
+            }
+        });
+        const currentTask = document.getElementById(taskName);
+        if (currentTask) {
+            currentTask.classList.add('active');
+            document.getElementById(taskName + 'Feedback').style.display = 'none';
+            generateTask(taskName);
+        }
+    }
+
+    // Dinamikus feladatgenerátor
+    function generateTask(taskName) {
+        const form = document.getElementById(taskName + 'Form');
+        form.innerHTML = '';
+        let items = [];
+        let numItems = 5; // A feladatok száma minden oldalon
+
+        if (taskName === 'fillIn') {
+            items = getRandomElements(fillInData, numItems);
+            items.forEach((item, index) => {
+                const parts = item.sentence.split('___');
+                form.innerHTML += `
+                    <div class="task-item" id="fillIn_item_${index}">
+                        <span>${index + 1}. ${parts[0]}</span>
+                        <input type="text" id="fillIn_${index}" data-answer="${item.answer.toLowerCase()}" data-index="${index}" placeholder="Have/Has + V3">
+                        <span>${parts[1]}</span>
+                    </div>
+                `;
+            });
+        } else if (taskName === 'translation') {
+            items = getRandomElements(translationData, numItems);
+            items.forEach((item, index) => {
+                form.innerHTML += `
+                    <div class="task-item" id="translation_item_${index}">
+                        <label for="translation_${index}">${item.hungarian}</label>
+                        <input type="text" id="translation_${index}" data-answer="${item.english.toLowerCase().replace(/[.,?!]/g, '').replace(/\s+/g, ' ')}" data-index="${index}" placeholder="Your English translation">
+                    </div>
+                `;
+            });
+        } else if (taskName === 'wordOrder') {
+            items = getRandomElements(wordOrderData, numItems);
+            items.forEach((item, index) => {
+                // A szavakat véletlenszerűen összekeveri
+                const shuffledWords = [...item.words].sort(() => 0.5 - Math.random()).join(' / ');
+                form.innerHTML += `
+                    <div class="task-item" id="wordOrder_item_${index}">
+                        <label for="wordOrder_${index}">${index + 1}. (${shuffledWords})</label>
+                        <input type="text" id="wordOrder_${index}" data-answer="${item.answer.toLowerCase().replace(/[.,?!]/g, '').replace(/\s+/g, ' ')}" data-index="${index}" placeholder="Enter the correct sentence order">
+                    </div>
+                `;
+            });
+        } else if (taskName === 'verbForms') {
+             items = getRandomElements(verbFormsData, numItems);
+             items.forEach((item, index) => {
+                let inputElement;
+                if (item.type === 'text') {
+                    inputElement = `<input type="text" id="verbForm_${index}" data-answer="${item.v3.toLowerCase()}" data-index="${index}" placeholder="V3 form (Past Participle)">`;
+                } else if (item.type === 'select') {
+                    const optionsHtml = item.options.map(opt => `<option value="${opt.toLowerCase()}">${opt}</option>`).join('');
+                    inputElement = `
+                        <select id="verbForm_${index}" data-answer="${item.v3.toLowerCase()}" data-index="${index}">
+                            <option value="">Select V3</option>
+                            ${optionsHtml}
+                        </select>
+                    `;
+                }
+                form.innerHTML += `
+                    <div class="task-item" id="verbForm_item_${index}">
+                        <span>${index + 1}. ${item.v1}</span>
+                        ${inputElement}
+                    </div>
+                `;
+            });
+        }
+    }
+    
+    // --- 3. ELLENŐRZŐ FUNKCIÓK LOGIKÁVAL (Pontszámítás, visszajelzés, megoldás) ---
+
+    function checkAnswers(formId, feedbackId, showCorrect = false) {
+        const form = document.getElementById(formId);
+        const inputs = form.querySelectorAll('input[data-answer], select[data-answer]');
+        let totalCurrentCorrect = 0;
+        
+        inputs.forEach(input => {
+            if (input.disabled) return; // Ha már egyszer el lett rontva, ne számoljon
+
+            const userAnswer = input.value.trim().toLowerCase().replace(/[.,?!]/g, '').replace(/\s+/g, ' ');
+            const correctAnswer = input.getAttribute('data-answer').trim().toLowerCase().replace(/[.,?!]/g, '').replace(/\s+/g, ' ');
+            const itemElement = input.closest('.task-item');
+            
+            // Ha a válasz már volt helyes, ne pontozzuk újra
+            if (input.dataset.scored === 'true') {
+                 totalCurrentCorrect++;
+                 return;
+            }
+
+            if (userAnswer === correctAnswer) {
+                // Helyes válasz: pontszámítás
+                score++;
+                input.dataset.scored = 'true';
+                totalCurrentCorrect++;
+                
+                input.style.backgroundColor = '#e6ffe6'; // Zöld háttér
+                
+                // Zöld "Excellent!" visszajelzés a kért formátumban
+                const feedbackElement = document.getElementById(feedbackId);
+                feedbackElement.className = 'feedback excellent';
+                feedbackElement.textContent = 'Excellent!';
+                feedbackElement.style.display = 'block';
+
+                // Input letiltása, hogy ne lehessen újra pontot szerezni
+                input.disabled = true;
+
+            } else {
+                // Rossz válasz: megoldás mutatása és letiltás
+                input.style.backgroundColor = '#ffe6e6'; // Piros háttér
+                
+                // Piros "Try again!" visszajelzés a kért formátumban
+                const feedbackElement = document.getElementById(feedbackId);
+                feedbackElement.className = 'feedback try-again';
+                feedbackElement.textContent = 'Try again! The correct answer was shown.';
+                feedbackElement.style.display = 'block';
+
+                // Helyes megoldás mutatása
+                if (showCorrect && !itemElement.querySelector('.correct-answer')) {
+                    const correction = document.createElement('span');
+                    correction.className = 'correct-answer';
+                    correction.textContent = `Correct: ${input.getAttribute('data-answer')}`;
+                    itemElement.appendChild(correction);
+                }
+                
+                // Input letiltása (megmutattuk a megoldást, nincs több pont)
+                input.disabled = true;
+            }
+        });
+        
+        scoreElement.textContent = score;
+    }
+
+    // Egyedi ellenőrzők a kért visszajelzés logikával
+    function checkFillIn() {
+        checkAnswers('fillInForm', 'fillInFeedback', true);
+    }
+
+    function checkTranslation() {
+        checkAnswers('translationForm', 'translationFeedback', true);
+    }
+
+    function checkWordOrder() {
+        checkAnswers('wordOrderForm', 'wordOrderFeedback', true);
+    }
+
+    function checkVerbForms() {
+        checkAnswers('verbFormsForm', 'verbFormsFeedback', true);
+    }
+
+    // --- 4. INDÍTÁS ---
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Kezdetben a Fill in the Blanks feladat mutatása és generálása
+        showTask('fillIn');
+    });
+</script>
+
+</body>
+</html>
